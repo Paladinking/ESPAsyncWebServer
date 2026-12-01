@@ -352,6 +352,8 @@ public:
   bool availableForWriteAll();
   bool availableForWrite(uint32_t id);
 
+  bool queueIsEmpty(uint32_t id);
+
   size_t count() const;
   AsyncWebSocketClient *client(uint32_t id);
   bool hasClient(uint32_t id) {

@@ -968,6 +968,17 @@ bool AsyncWebSocket::availableForWrite(uint32_t id) {
   return !iter->queueIsFull();
 }
 
+bool AsyncWebSocket::queueIsEmpty(uint32_t id) {
+  asyncsrv::lock_guard_type lock(_ws_clients_lock);
+  const auto iter = std::find_if(std::begin(_clients), std::end(_clients), [id](const AsyncWebSocketClient &c) {
+    return c.id() == id;
+  });
+  if (iter == std::end(_clients)) {
+    return false;
+  }
+  return iter->queueLen() == 0;
+}
+
 size_t AsyncWebSocket::count() const {
   asyncsrv::lock_guard_type lock(_ws_clients_lock);
   return std::count_if(std::begin(_clients), std::end(_clients), [](const AsyncWebSocketClient &c) {
